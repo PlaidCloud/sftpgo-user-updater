@@ -19,12 +19,12 @@ jobs:
           load: true
           pull: true
           tags: sftpgo-user-updater:pr-scan
-      - name: Scan image with Trivy
+      - name: Scan image with Trivy (fails on fixable CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: sftpgo-user-updater:pr-scan
           format: table
-          exit-code: '0'
+          exit-code: '1'
           ignore-unfixed: true
-          severity: CRITICAL,HIGH
+          severity: CRITICAL
           cache: true
